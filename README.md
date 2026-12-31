@@ -39,6 +39,8 @@ The [example recipe](examples/portrait.json) combines a curly cut, a different j
 
 For a closer look at the implementation, read [What makes the face hold together on a turn?](docs/portrait-pipeline.md). The [portrait skill](skills/code-sculpted-faces/SKILL.md) includes a review guide for the eyes, mouth, profile and hairline.
 
+To take the skill to another project, run `npm run skill` from a Git checkout. Copy the folder printed at the end. It contains the guide and a self-contained source kit with the examples, checks and dependency lockfile. The build leaves out generated pages and private maps.
+
 ## Check a change
 
 ```sh

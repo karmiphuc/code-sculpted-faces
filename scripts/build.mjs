@@ -21,13 +21,17 @@ const result = await build({
 })
 const css = await transform(read('web/style.css'), { loader: 'css', minify: true, target: 'es2022' })
 const thumbnail = readFileSync('docs/collection.webp').toString('base64')
-const notices = [read('LICENSE'), read('THIRD-PARTY-NOTICES.md')].join('\n\n')
+const notices = [
+  ...(studio ? ['Private build. Keep this file and its embedded registered skin maps in the studio.'] : []),
+  read('LICENSE'),
+  read('THIRD-PARTY-NOTICES.md'),
+].join('\n\n')
 const fields = {
   NOTICES: '<!--\n' + notices.replaceAll('--', '—') + '\n-->',
   CSS: css.code.replace('COLLECTION_DATA', () => thumbnail),
   SCRIPT: result.outputFiles[0].text.replace(/<\/script/gi, () => '<\\/script'),
   PACK: JSON.stringify(pack),
-  EDITION: studio ? 'Registered' : 'Procedural',
+  EDITION: studio ? 'Registered skin · Private maps' : 'Procedural skin',
 }
 const html = read('web/index.html').replace(
   /<!--([A-Z]+)-->|\/\* (CSS|SCRIPT)_SLOT \*\/|"(PACK)_SLOT"/g,

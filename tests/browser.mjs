@@ -14,6 +14,7 @@ const link = pathToFileURL(file).href
 const html = readFileSync(file, 'utf8')
 assert.equal(/Registered\s+skin/.test(html), studio)
 assert.equal(/Procedural\s+skin/.test(html), !studio)
+assert.equal(html.includes('Private build.'), studio)
 assert.equal(html.includes('PACK_SLOT'), false)
 if (!studio) {
   assert.ok(/<script id="pack" type="application\/json">\s*null\s*<\/script>/.test(html))
@@ -395,6 +396,10 @@ try {
   await page.keyboard.press('Enter')
   await ready(page, 'gunner4')
   await page.click('#help')
+  const credit = await page.locator('#shortcuts .credit').innerText()
+  assert.ok(credit.includes(studio ? 'Registered skin · Private maps' : 'Procedural skin'))
+  assert.equal(credit.includes('Private maps'), studio)
+  assert.ok(credit.includes('MIT code'))
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('dialog[open]').count(), 0)
   console.log('PASS offline gallery, rotation, lighting, zoom, clay and 1440 × 1800 PNG')
