@@ -1,0 +1,17 @@
+/node_modules/
+/out/
+/dist/
+/Faces.html
+/private/
+.env*
+.DS_Store
+*.log
+*.skin.gz
+*.blend*
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.zip
+*.skill
+*.tgz

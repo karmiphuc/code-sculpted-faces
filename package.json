@@ -1,0 +1,24 @@
+{
+  "name": "code-sculpted-faces",
+  "version": "1.0.0",
+  "description": "Eighty human portrait sculpts, built from landmarks in JavaScript and Three.js",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "format:check": "prettier --check src tests"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.8.1"
+  }
+}
