@@ -13,7 +13,7 @@ export function createFace(id, { clay = false, detail = true, bust = true, effor
     throw error
   }
   const mesh = new Mesh(geometry, surface.material)
-  mesh.name = id
+  mesh.name = geometry.name
   mesh.castShadow = mesh.receiveShadow = true
   let disposed = false
   const live = (fn) => (value) => {

@@ -1,4 +1,4 @@
-export { catalog, measurements } from './catalog.mjs'
+export { catalog, measurements, composeFace } from './catalog.mjs'
 export { sculptFace } from './geometry.mjs'
 export { skinMap, chartSize } from './skin.mjs'
 export { createFace } from './face.mjs'

@@ -26,12 +26,12 @@ function decode(data) {
 
 /** Interleaved local contrast and pigment, centred on 128. */
 export function skinMap(id, { detail = true, pack } = {}) {
-  const { definition: d } = findSitter(id)
+  const { definition: d, name } = findSitter(id)
   if (typeof detail !== 'boolean') throw TypeError('detail must be a boolean')
   if (!detail) return d.source ? studioBlendRelief(d.source, width, height, grain) : grain(id).slice()
-  const direct = pack?.primary?.[id] ?? pack?.secondary?.[id]
+  const direct = d.source ? undefined : (pack?.primary?.[name] ?? pack?.secondary?.[name])
   if (direct !== undefined) return decode(direct)
-  const local = d.source ? studioGrain(width, height, id, d) : grain(id)
+  const local = d.source ? studioGrain(width, height, name, d) : grain(id)
   if (d.source && pack?.secondary) {
     const read = (key) => decode(pack.primary[key] ?? pack.secondary[key])
     return studioCastFinish(width, height, d, heads, read, local)

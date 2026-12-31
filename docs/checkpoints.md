@@ -20,3 +20,9 @@ The public tests cover all 80 identities, 160 geometries and 160 procedural text
 These are observations for one machine and renderer. WebGL shader precision, antialiasing and shadow sampling can differ between devices. The reproducible tests compare the input buffers, not screenshots across GPUs.
 
 **Registration.** The synthetic transfer test probes 1,512 lid points, 378 mouth-seam points and 756 lip-border points across 54 composites. The largest coordinate round-trip errors were 0.00164, 0.00324 and 0.00406 mm respectively. These measure the numerical mapping between two sets of landmarks. They do not measure anatomical accuracy against a person.
+
+## 2 · Add a recipe without editing the originals
+
+`composeFace` registers each new recipe in a weak map. Only the caller retains the recipe. A JSON round trip through the same library version produced the same vertex and skin bytes. Swapping only the eye donor changed the geometry. The catalogue stayed at 80 entries and the original donor measurements were unchanged.
+
+A separate development sweep built 156 combinations across all 26 direct studies with neutral and braced expressions, widths from −5% to +5% and both ends of the age range. We checked finite positions and texture coordinates. This is a numerical test. New mixtures still deserve a visual review in profile and in clay.

@@ -69,7 +69,7 @@ export function surfaceFor(id, { clay, detail, pack }) {
   relief.anisotropy = 4
   relief.needsUpdate = true
   const tiles = acquireTiles()
-  const { role, definition } = findSitter(id)
+  const { name, role, definition } = findSitter(id)
   const uniforms = {
     ...anchors(definition),
     studioCast: { value: clay ? 1 : 0 },
@@ -80,7 +80,7 @@ export function surfaceFor(id, { clay, detail, pack }) {
     knSquares: { value: tiles.samples },
   }
   const material = new MeshPhongMaterial({ vertexColors: true, specular: 0, shininess: 1, side: DoubleSide })
-  material.name = 'Sculpt • ' + id
+  material.name = 'Sculpt • ' + name
   material.customProgramCacheKey = () => 'code-sculpted-faces-1'
   material.onBeforeCompile = (shader) => compile(shader, uniforms)
   const cache = new Map([[detail, map]])

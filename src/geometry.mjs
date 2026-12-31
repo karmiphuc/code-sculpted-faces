@@ -16,14 +16,14 @@ const occluders = [
 
 /** Create an independently owned Three.js BufferGeometry in centimetres. */
 export function sculptFace(id, { clay = false, effort = 0, bust = true } = {}) {
-  const { traits, definition } = findSitter(id)
+  const { name, traits, definition } = findSitter(id)
   if (typeof clay !== 'boolean' || typeof bust !== 'boolean') throw TypeError('clay and bust must be booleans')
   if (!Number.isFinite(effort) || effort < 0 || effort > 1) throw RangeError('effort must be between 0 and 1')
   const pen = new PortraitPen({ definition, study: clay, bust, effort })
   const profile = clay ? { ...traits, skin: 0xbba897, hair: 0x6b5a52 } : traits
   pen.on(4).use('skin', definition.paint[0])
-  if (!studioHead(pen, profile)) throw Error('Incomplete scalp for ' + id)
+  if (!studioHead(pen, profile)) throw Error('Incomplete scalp for ' + name)
   const mesh = pen.geometry(occluders)
-  mesh.name = id
+  mesh.name = name
   return mesh
 }
