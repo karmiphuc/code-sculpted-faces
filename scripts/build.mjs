@@ -41,9 +41,11 @@ const html = read('web/index.html').replace(
     return fields[key]
   },
 )
-if (!html.includes(thumbnail) || !html.includes(fields.SCRIPT) || !html.includes(fields.PACK))
+// Check the actual data slot. A bare "null" can also appear in the JS bundle.
+const embedded = html.match(/<script id="pack" type="application\/json">\s*([^<]+)<\/script>/)?.[1].trim()
+if (!html.includes(thumbnail) || !html.includes(fields.SCRIPT) || embedded !== fields.PACK)
   throw Error('Incomplete page template')
 const file = studio ? 'private/Faces.html' : 'Faces.html'
 if (studio) mkdirSync('private', { recursive: true, mode: 0o700 })
 writeFileSync(file, html, { mode: studio ? 0o600 : 0o644 })
-console.log(file + ' · ' + fields.EDITION + ' skin · ' + (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MiB')
+console.log(file + ' · ' + fields.EDITION + ' · ' + (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MiB')
