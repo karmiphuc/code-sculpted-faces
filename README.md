@@ -1,5 +1,7 @@
 # Code Sculpted Faces
 
+A project by [@karmiphuc](https://github.com/karmiphuc) · [How the faces are built](docs/portrait-pipeline.md) · [Project card](https://raw.githubusercontent.com/karmiphuc/code-sculpted-faces/main/.github/social-preview.jpg)
+
 ![Four portraits sculpted and shaded from code. The Falconer, Archer III, Villager II and Samurai.](docs/cover.webp)
 
 **80 human faces in JavaScript and Three.js.** Turn a head in the light, strip it back to clay, compare two skin finishes or compose a new sitter from 26 landmark studies. The viewer builds the portraits on your machine. It needs no model files, external textures, network connection or generation service at runtime.
@@ -37,7 +39,7 @@ npm run proof -- examples/portrait.json
 
 The [example recipe](examples/portrait.json) combines a curly cut, a different jaw and separate eye, nose, mouth and skin studies. Open it in **Compose → Open JSON** to change one feature at a time.
 
-For a closer look at the implementation, read [What makes the face hold together on a turn?](docs/portrait-pipeline.md). The [portrait skill](skills/code-sculpted-faces/SKILL.md) includes a review guide for the eyes, mouth, profile and hairline.
+The [portrait skill](skills/code-sculpted-faces/SKILL.md) includes a review guide for the eyes, mouth, profile and hairline.
 
 To take the skill to another project, run `npm run skill` from a Git checkout. Copy the folder printed at the end. It contains the guide and a self-contained source kit with the examples, checks and dependency lockfile. The build leaves out generated pages and private maps.
 
