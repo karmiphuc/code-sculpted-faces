@@ -37,6 +37,9 @@ export function verifyRecipes() {
   assert.deepEqual(measurements('falconer'), donor)
   assert.equal(catalog.length, 80)
   for (const { id, source } of catalog) {
+    const start = composeFace({ from: id })
+    const copy = composeFace(JSON.parse(JSON.stringify(start)))
+    assert.deepEqual(measurements(copy), measurements(id), id + ' should keep its own landmarks when opened')
     if (source !== 'study') continue
     const defaults = composeFace({ style: id })
     assert.equal(defaults.skull, id)
@@ -56,6 +59,8 @@ export function verifyRecipes() {
     { seed: 1.21 },
     { seed: '12' },
     { width: 6 },
+    { width: -8 },
+    { from: 'missing' },
   ]) {
     assert.throws(() => composeFace({ ...spec, ...invalid }))
   }

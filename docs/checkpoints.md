@@ -26,3 +26,14 @@ These are observations for one machine and renderer. WebGL shader precision, ant
 `composeFace` registers each new recipe in a weak map. Only the caller retains the recipe. A JSON round trip through the same library version produced the same vertex and skin bytes. Swapping only the eye donor changed the geometry. The catalogue stayed at 80 entries and the original donor measurements were unchanged.
 
 A separate development sweep built 156 combinations across all 26 direct studies with neutral and braced expressions, widths from −5% to +5% and both ends of the age range. We checked finite positions and texture coordinates. This is a numerical test. New mixtures still deserve a visual review in profile and in clay.
+
+## 3 · Build the offline studio
+
+The first layout let the width of 80 thumbnails set the size of the camera. The corrected grid sizes the scene to the viewport. Checking vertex extents then exposed clipped hair on phones and three long beards below the frame. The camera now reserves space for a turned skull, lowers the framing for long beards and brings the eye line back to the centre as the viewer zooms.
+
+* [Projection tests](../tests/framing.mjs) cover 80 heads × five angles × four frames, including the PNG export. Shoulders may intentionally extend beyond the frame.
+* [Browser tests](../tests/browser.mjs) exercise both finishes with networking disabled. The full sweep checks 80 distinct renders at phone width, the selected thumbnail, head coverage and the top and side margins. Ten layouts span 320 × 568 to 1440 × 900. Touch tests use Chrome device emulation.
+* The comparison's base canvas matched an independently rendered base image. The detailed pass retained the silhouette and mesh object. PNG export produced a 1440 × 1800 image and restored the live view.
+* Search, keyboard selection, lighting, pinch, rotation, the divider and the editor were exercised. The tests include an Enter key that used to activate the previous control after closing search.
+* Opening an original in the editor retains its actual donor row. That includes the narrowest jaw at −7%. Recipes round-trip through JSON and the URL fragment. The original catalogue stays unchanged.
+* Regenerating all three documentation illustrations from the procedural source produced the same files locally. The viewer uses the small contact sheet only for navigation.

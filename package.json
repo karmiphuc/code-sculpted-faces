@@ -8,10 +8,18 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "exports": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./pack": "./src/fit/primary.mjs"
+  },
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:studio": "node scripts/build.mjs --studio",
+    "collection": "node scripts/collection.mjs",
     "test": "node tests/run.mjs",
-    "format:check": "prettier --check src tests"
+    "check": "node tests/browser.mjs",
+    "format:check": "prettier --check src scripts web tests",
+    "proof": "node scripts/proof.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
@@ -20,5 +28,10 @@
     "esbuild": "0.28.2",
     "playwright-core": "1.66.0",
     "prettier": "3.8.1"
-  }
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ]
 }

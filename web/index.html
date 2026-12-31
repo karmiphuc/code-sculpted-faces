@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#161817" />
+    <meta
+      name="description"
+      content="Explore 80 code-sculpted human portraits in three dimensions. Turn the light, inspect the clay and compose another face."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Code Sculpted Faces</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* CSS_SLOT */
+    </style>
+  </head>
+  <body>
+    <!--NOTICES-->
+    <header>
+      <h1>
+        <svg class="seal" viewBox="0 0 48 52" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+          <path
+            d="M12 45C12 37 3 31 3 20A17 17 0 0 1 21 3C30 3 37 9 37 17L44 27L38 29L37 32L34 33L36 35L35 40Q35 43 32 43L24 42L24 49"
+          />
+          <path d="M16 46C16 37 8 31 8 20C8 7 25 4 31 14L33 20L38 26L33 27L31 31L32 34Q32 39 28 38L21 37L19 48" />
+          <path d="M19 38C18 31 13 27 13 20C13 12 24 9 27 17L29 22L32 25L28 26L27 32L20 31L18 29" />
+          <path d="M24 27C16 21 19 16 24 19L25 22L21 22" />
+        </svg>
+        <span>Code Sculpted <em>Faces</em></span>
+      </h1>
+      <nav id="modes" aria-label="Surface">
+        <button data-mode="skin" aria-pressed="true" title="Detailed skin (1)"><i class="ball skin"></i>Skin</button>
+        <button data-mode="clay" aria-pressed="false" title="Bare clay (2)"><i class="ball clay"></i>Clay</button>
+        <button data-mode="compare" aria-pressed="false" title="Compare the earlier and detailed skin (3)">
+          <i class="ball split"></i>Compare
+        </button>
+      </nav>
+      <div class="actions">
+        <button id="compose" class="action" title="Compose a new portrait" aria-label="Compose a new portrait">
+          <i data-icon="sliders"></i><span>Compose</span>
+        </button>
+        <button id="save" class="action primary" title="Save portrait as PNG (S)" aria-label="Save portrait as PNG">
+          <i data-icon="save"></i><span>Save PNG</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="studio" aria-label="Portrait studio">
+      <div
+        id="scene"
+        tabindex="0"
+        role="group"
+        aria-label="3D portrait. Drag to turn. Scroll or pinch to zoom. Press the question mark for help."
+      >
+        <canvas id="portrait" width="1" height="1" aria-hidden="true"></canvas>
+        <canvas id="before" width="1" height="1" aria-hidden="true" hidden></canvas>
+        <div id="wipe" hidden>
+          <span class="caption base">Base</span><span class="caption fine">Detailed</span>
+          <div class="rule"><i data-icon="grip"></i></div>
+          <input
+            type="range"
+            id="divider"
+            aria-label="Share of the portrait with base skin"
+            min="0"
+            max="100"
+            value="50"
+            step="0.1"
+          />
+        </div>
+      </div>
+      <section id="identity" aria-label="Selected portrait">
+        <div id="description" aria-live="polite" aria-atomic="true">
+          <div class="index"><span id="count"></span></div>
+          <h2><span id="name"></span> <em id="edition"></em></h2>
+        </div>
+        <div class="browse">
+          <button id="prev" class="round" title="Previous portrait (←)" aria-label="Previous portrait">
+            <i data-icon="prev"></i>
+          </button>
+          <button id="next" class="round" title="Next portrait (→)" aria-label="Next portrait">
+            <i data-icon="next"></i>
+          </button>
+          <button id="shuffle" class="plain" title="Random portrait (R)" aria-label="Random portrait">
+            <i data-icon="shuffle"></i>
+          </button>
+        </div>
+      </section>
+      <div class="tools" aria-label="Camera and light" role="group">
+        <div class="zoom">
+          <button id="plus" class="plain" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+          <button id="reset" class="plain" title="Reset framing (0)" aria-label="Reset framing">100%</button>
+          <button id="minus" class="plain" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        </div>
+        <button
+          id="light"
+          class="round"
+          title="Reverse the light (L)"
+          aria-label="Reverse the light"
+          aria-pressed="false"
+        >
+          <i data-icon="sun"></i>
+        </button>
+        <button id="expand" class="round" title="Full screen (F)" aria-label="Full screen" aria-pressed="false">
+          <i data-icon="expand"></i>
+        </button>
+      </div>
+      <div class="lower">
+        <nav id="angles" aria-label="Camera angle">
+          <button data-angle="0" aria-pressed="false">Front</button>
+          <button data-angle="-0.645" aria-pressed="false">¾ view</button>
+          <button data-angle="-1.5707963267948966" aria-pressed="false">Profile</button>
+        </nav>
+        <span id="guide"><i data-icon="orbit"></i>Drag to turn<span class="mid">·</span> Scroll to zoom</span>
+        <button id="help" class="round" title="Controls and shortcuts (?)" aria-label="Controls and shortcuts">
+          ?
+        </button>
+      </div>
+      <div id="busy" role="status" hidden>Building portrait…</div>
+      <p id="error" role="alert" hidden></p>
+      <noscript>Enable JavaScript to sculpt the portraits.</noscript>
+    </main>
+
+    <footer>
+      <button id="collection" aria-label="Browse all 80 faces" title="Browse all portraits (G)">
+        <i data-icon="grid"></i>All faces
+      </button>
+      <div id="strip" role="group" aria-label="Portrait filmstrip"></div>
+    </footer>
+
+    <dialog id="gallery" aria-labelledby="galleryTitle">
+      <div class="bar">
+        <h2 id="galleryTitle">All faces <small id="total"></small></h2>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            type="search"
+            id="query"
+            aria-label="Search by name, number or ID"
+            placeholder="Find a portrait"
+            autocomplete="off"
+        /></label>
+        <button class="round close" aria-label="Close collection"><i data-icon="close"></i></button>
+      </div>
+      <div id="grid"></div>
+      <p id="empty" hidden>No portraits match. Try a different name or number.</p>
+    </dialog>
+
+    <dialog id="atelier" aria-labelledby="atelierTitle">
+      <div class="bar">
+        <h2 id="atelierTitle">Compose a face</h2>
+        <button class="close round" aria-label="Cancel composition"><i data-icon="close"></i></button>
+      </div>
+      <div class="workspace">
+        <div class="proof">
+          <canvas id="proof" width="600" height="740" aria-label="Preview of the composed face"></canvas>
+          <button id="randomize" class="action"><i data-icon="shuffle"></i>New mix</button>
+        </div>
+        <div class="recipe">
+          <p>Borrow features from 26 studies. Your original portraits stay unchanged.</p>
+          <div id="parts"></div>
+          <div class="levels">
+            <label
+              >Age <output for="age" id="ageValue"></output><input type="range" min="0" max="1" step="any" id="age"
+            /></label>
+            <label
+              >Width <output for="width" id="widthValue"></output
+              ><input type="range" min="-7" max="5" step="any" id="width"
+            /></label>
+          </div>
+          <div class="details">
+            <label>Hair <input type="color" id="hair" /></label
+            ><label>Seed <input type="number" id="seed" min="0" max="4294967295" step="1" required /></label>
+          </div>
+          <p role="alert" id="recipeError" hidden></p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <input type="file" id="file" accept="application/json,.json" hidden />
+        <button class="action" id="loadRecipe">Open JSON</button>
+        <button class="action" id="saveRecipe">Save JSON</button>
+        <button class="action primary" id="apply">Use portrait<i data-icon="next"></i></button>
+      </div>
+    </dialog>
+
+    <dialog id="shortcuts" aria-labelledby="helpTitle">
+      <div class="bar">
+        <h2 id="helpTitle">Controls</h2>
+        <button class="round close" aria-label="Close help"><i data-icon="close"></i></button>
+      </div>
+      <div class="instructions">
+        <p>
+          Drag to turn. Pinch or scroll to zoom. Shift-drag or slide two fingers to move the portrait. Double-click to
+          reset.
+        </p>
+        <p>
+          Compare puts the earlier skin on the left and detailed skin on the right. Drag the divider across an eye or
+          cheek.
+        </p>
+        <dl>
+          <dt>Previous / next</dt>
+          <dd>← &nbsp; →</dd>
+          <dt>Random portrait</dt>
+          <dd>R</dd>
+          <dt>All faces</dt>
+          <dd>G</dd>
+          <dt>Skin / clay / compare</dt>
+          <dd>1 &nbsp; 2 &nbsp; 3</dd>
+          <dt>Zoom / reset</dt>
+          <dd>+ &nbsp; − &nbsp; 0</dd>
+          <dt>Turn / tilt</dt>
+          <dd>Shift + arrows</dd>
+          <dt>Reverse light</dt>
+          <dd>L</dd>
+          <dt>Full screen</dt>
+          <dd>F</dd>
+          <dt>Save portrait</dt>
+          <dd>S</dd>
+          <dt>Help / close</dt>
+          <dd>? &nbsp; Esc</dd>
+        </dl>
+        <p class="credit">
+          Code Sculpted Faces ·
+          <!--EDITION-->
+          skin<br />80 portraits · Three.js · MIT
+        </p>
+      </div>
+    </dialog>
+    <script id="pack" type="application/json">
+      "PACK_SLOT"
+    </script>
+    <script>
+      /* SCRIPT_SLOT */
+    </script>
+  </body>
+</html>

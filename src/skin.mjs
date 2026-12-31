@@ -28,10 +28,10 @@ function decode(data) {
 export function skinMap(id, { detail = true, pack } = {}) {
   const { definition: d, name } = findSitter(id)
   if (typeof detail !== 'boolean') throw TypeError('detail must be a boolean')
-  if (!detail) return d.source ? studioBlendRelief(d.source, width, height, grain) : grain(id).slice()
+  if (!detail) return d.source ? studioBlendRelief(d.source, width, height, grain) : grain(name).slice()
   const direct = d.source ? undefined : (pack?.primary?.[name] ?? pack?.secondary?.[name])
   if (direct !== undefined) return decode(direct)
-  const local = d.source ? studioGrain(width, height, name, d) : grain(id)
+  const local = d.source ? studioGrain(width, height, name, d) : grain(name)
   if (d.source && pack?.secondary) {
     const read = (key) => decode(pack.primary[key] ?? pack.secondary[key])
     return studioCastFinish(width, height, d, heads, read, local)

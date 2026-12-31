@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { catalog, sculptFace, skinMap } from '../src/index.mjs'
+import { verifyFrame } from './framing.mjs'
 import { reliefPixels } from '../src/skin.mjs'
 
 export const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
@@ -49,6 +50,7 @@ export function verifyCatalog() {
         note + ' mesh (indices, positions, normals, colour, UV, skin, extra)',
       )
       ;(clay ? clays : bodies).add(actual[1])
+      if (!clay) verifyFrame(id, g)
       g.dispose()
     }
     const detailed = hash(reliefPixels(skinMap(id)))
