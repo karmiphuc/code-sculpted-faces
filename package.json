@@ -18,8 +18,9 @@
     "collection": "node scripts/collection.mjs",
     "test": "node tests/run.mjs",
     "check": "node tests/browser.mjs",
-    "format:check": "prettier --check src scripts web tests",
-    "proof": "node scripts/proof.mjs"
+    "format:check": "prettier --check src scripts web tests examples",
+    "proof": "node scripts/proof.mjs",
+    "skill": "node scripts/skill.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

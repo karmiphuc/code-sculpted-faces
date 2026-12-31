@@ -1,3 +1,4 @@
+import { verifyEmbedding } from './embedding.mjs'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -59,7 +60,11 @@ async function registration(page) {
   // Render the base finish independently. Compare against the viewer's
   // backing canvas after the split, including all alpha values.
   const bundle = await build({
-    stdin: { contents: "export * from './src/index.mjs';export * from './web/framing.mjs'", resolveDir: process.cwd() },
+    stdin: {
+      contents:
+        "export * from './src/index.mjs';export * from './web/framing.mjs';export {Scene, WebGLRenderer, PerspectiveCamera, DirectionalLight, HemisphereLight} from 'three'",
+      resolveDir: process.cwd(),
+    },
     bundle: true,
     format: 'iife',
     globalName: 'Reference',
@@ -338,6 +343,7 @@ try {
   await ready(page, 'falconer', 'compare')
   assert.equal(await canvasHash(page), detailed)
   await registration(page)
+  await verifyEmbedding(page)
   const box = await page.locator('#scene').boundingBox()
   const mid = box.y + box.height / 2
   await page.mouse.move(box.width / 2, mid)

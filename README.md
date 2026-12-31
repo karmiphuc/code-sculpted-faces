@@ -26,6 +26,19 @@ Open **Faces.html** in a WebGL 2 browser. The single file works offline and can 
 
 *Squad leader III, from left to right in clay, base skin and detailed skin. The skin pair uses the same mesh, lighting and camera.*
 
+## Use it in your own project
+
+The [API guide](docs/api.md) covers geometry, materials, camera units, recipes and disposal. Inspect the example in Node, then render a review sheet with an installed Chrome.
+
+```sh
+node examples/inspect.mjs
+npm run proof -- examples/portrait.json
+```
+
+The [example recipe](examples/portrait.json) combines a curly cut, a different jaw and separate eye, nose, mouth and skin studies. Open it in **Compose → Open JSON** to change one feature at a time.
+
+For a closer look at the implementation, read [What makes the face hold together on a turn?](docs/portrait-pipeline.md). The [portrait skill](skills/code-sculpted-faces/SKILL.md) includes a review guide for the eyes, mouth, profile and hairline.
+
 ## Check a change
 
 ```sh
@@ -35,7 +48,7 @@ npm run check -- --all
 npm run proof -- leader3
 ```
 
-The first two commands work without a browser. The last two use an installed Google Chrome, or a Chromium executable selected with `CHROME_BIN`. Build the viewer before running the browser tests. The proof command writes a six-view comparison to `out/proofs/leader3.webp`.
+The first two commands work without a browser. The full viewer test and the proof tool use an installed Google Chrome, or a Chromium executable selected with `CHROME_BIN`. Build the viewer before running the browser tests. The proof command writes a six-view comparison to `out/proofs/leader3.webp`.
 
 ## Origin and license
 
